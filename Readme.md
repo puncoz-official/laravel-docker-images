@@ -22,6 +22,7 @@ These images install **binaries and runtimes only** — `php.ini`, OPcache tunin
 | `:7.4` / `:7.4-grpc` | 7.4 | no / yes | |
 | `:8.1` / `:8.1-grpc` | 8.1 | no / yes | |
 | `:8.2` / `:8.2-grpc` | 8.2 | no / yes | |
+| `:8.4` / `:8.4-grpc` | 8.4 | no / yes | |
 | `:latest` | 8.2 | no | alias for `:8.2` |
 
 All tags come with Node 24 pre-installed. To use a different Node version inside your project image, see [Switching Node versions](#switching-node-versions) below.
@@ -45,6 +46,8 @@ make build           # build all 8 images locally for host arch
 make push            # build + push all 8 images, multi-arch
 make 8.2             # build 8.2 + 8.2-grpc locally
 make push-8.2        # build + push 8.2 + 8.2-grpc, multi-arch
+make 8.4             # build 8.4 + 8.4-grpc locally
+make push-8.4        # build + push 8.4 + 8.4-grpc, multi-arch
 make print           # inspect resolved targets as JSON
 make smoke           # quick single-image build to validate setup
 ```
@@ -65,7 +68,7 @@ docker buildx bake --print                  # dry run
 |---|---|---|
 | `REGISTRY` | `puncoz` | Image registry |
 | `IMAGE_NAME` | `laravel-php` | Repository name |
-| `PHP_VERSIONS` | `["7.4", "8.0", "8.1", "8.2"]` | PHP majors to build |
+| `PHP_VERSIONS` | `["7.4", "8.0", "8.1", "8.2", "8.4"]` | PHP majors to build |
 | `DEFAULT_PHP_VERSION` | `"8.2"` | PHP version that owns `:latest` |
 | `COMPOSER_VERSION` | `"2.10.1"` | Pinned Composer release |
 | `NVM_VERSION` | `"0.40.5"` | Pinned nvm release |
